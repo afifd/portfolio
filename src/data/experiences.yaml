@@ -1,0 +1,310 @@
+name: Abdullah Afif Habiburrohman
+bio: I do backend and infra stuff. I can do fullstack and linux sysadmin if requested.
+title: afif.dev
+
+assets:
+  favicon: /afif/tr-b.svg
+  appleTouchIcon: /apple-touch-icon.png
+  logo: /afif/f-wob.svg
+
+seo:
+  siteUrl: https://afif.dev
+  title: Abdullah Afif Habiburrohman - Portfolio
+  description: Software Engineer specializing in Go, Linux SysAdmin, DevOps, and Backend Systems.
+  ogImage: /og-image.png
+  twitterCard: summary_large_image
+
+settings:
+  'off': []
+
+sections:
+
+- id: socials
+  type: socials
+  eyebrow: Socials
+  enabled: true
+  items:
+  - LinkedIn: https://linkedin.com/in/abdullah-afif-Habiburrohman
+  - GitHub: https://github.com/afifd
+  - Instagram: https://instagram.com/afif.dev
+
+- id: experience
+  type: experience
+  eyebrow: Experiences
+  enabled: true
+  items:
+
+  - company: Berbagi Bites Jogja
+    from: 2025
+    to: null
+    role: Head of the Information Technology Division
+    responsibilities:
+    - Develop an open-source food waste management app that has reached over 15,000
+      beneficiaries and counting.
+    - Migrated a monolithic Laravel application to Go microservices.
+    - Managing VPS, CI/CD, and Linux SysAdmin
+    links:
+    - caption: Live Demo
+      url: https://berbagibitesjogja.com
+    - caption: Repository
+      url: https://github.com/berbagibitesjogja/core-System
+    technologies:
+    - Go
+    - PostgreSQL
+    - Tanstack Start
+    - NextJS
+    - Podman
+    - Caddy
+    - RustFS
+    - Laravel
+    - MySQL
+    - Wordpress
+    - Nginx
+    - Cloudflare
+
+
+  - company: Borneolink
+    from: 2025
+    to: 2025
+    role: Backend Developer - Heavy Equipment Module
+    responsibilities:
+    - Designed entity relationship diagrams (ERD) for the heavy equipment module.
+    - Built the core backend features for Borneolink heavy equipment management.
+    - Integrated Midtrans payment gateway for transactions.
+    - Deployed and managed self-hosted VPS environments for staging.
+    links:
+    - caption: Live Demo
+      url: https://borneolink.id
+    technologies:
+    - Go
+    - PostGIS
+    - PostgreSQL
+    - Caddy
+    - MinIO
+    - Podman
+    - Cloudflare
+
+  - company: Assets UGM
+    from: 2026
+    to: 2026
+    role: Tech Development Mentor & Lead Developer
+    responsibilities:
+    - Taught frontend development classes for department members.
+    links:
+    - caption: Instagram
+      url: https://www.instagram.com/p/DYwLYdUE_85/?img_index=6
+    technologies:
+    - NextJS
+    - Hono
+    - MySQL
+
+  - company: GDGoC UGM
+    from: 2025
+    to: 2026
+    role: Frontend Hacker
+    responsibilities:
+    - Built mobile and web apps across GDGoC projects.
+    - Self-hosted Laravel apps on a personal VPS.
+    - Participated in GDGoC developer programs and internal events.
+    links:
+    - caption: Repository
+      url: https://github.com/bukunya/savelo
+    technologies:
+    - Flutter
+    - Caddy
+    - MySQL
+    - Podman
+    - Cloudflare
+
+  - company: SRD KOMATIK UGM
+    from: 2026
+    to: 2026
+    role: Fullstack Developer
+    responsibilities:
+    - Built a Medium-style publication platform for campus articles.
+    - Developed REST APIs using ExpressJS.
+    technologies:
+    - NextJS
+    - ExpressJS
+
+  - company: Ramadan di Kampus UGM
+    from: 2026
+    to: 2026
+    role: Frontend & DevOps
+    responsibilities:
+    - Sliced Figma mockups into production frontend code.
+    - Refactored legacy UI components to clean code standards.
+    - Built meal schedule pages for sahur and takjil.
+    - Configured production deployment and automated CI/CD pipelines.
+    technologies:
+    - NextJS
+    - Nginx
+    - Docker
+    - Cloudflare
+
+  - company: Tech Enthusiast Day
+    from: 2025
+    to: 2025
+    role: Frontend Developer
+    responsibilities:
+    - Translated Figma designs into clean React code.
+    - Implemented custom interactive spin wheel logic.
+    - Fixed buggy navigation layout and built the competition showcase page.
+    links:
+    - caption: Live Demo
+      url: https://techenthusiastday.com
+    technologies:
+    - NextJS
+
+  - company: KPRI Bina Sejahtera
+    from: 2026
+    to: 2026
+    role: Frontend Developer
+    responsibilities:
+    - Sliced Figma designs into responsive views for an attendance app.
+    - Integrated TanStack ecosystem (Start, Query, Router, Table).
+    - Hooked up backend APIs and configured Google OAuth 2.0 flow.
+    links:
+    - caption: Organization
+      url: https://github.com/orgs/Presensi-KPRI-Bina-Sejahtera/repositories
+    technologies:
+    - TanStack Start
+    - Vercel
+
+  - company: Simpensi DTEDI SV UGM
+    from: 2025
+    to: 2025
+    role: Backend Developer
+    responsibilities:
+    - Architected thesis defense scheduling system for the department.
+    - Implemented Google OAuth 2.0 auth pipeline with role filters.
+    - Built with Next.js monolithic architecture and Prisma ORM.
+    links:
+    - caption: Repository
+      url: https://github.com/bukunya/PAD1
+    technologies:
+    - NextJS
+    - Supabase
+    - Google Cloud
+
+  - company: GDGoC Screening App
+    from: 2025
+    to: 2026
+    role: Frontend Developer
+    responsibilities:
+    - Designed UI in Figma for an AI-assisted resume screening app.
+    - Built frontend prototypes exploring TanStack Start and AI integrations.
+    links:
+    - caption: Video Demo
+      url: https://www.youtube.com/watch?v=KJOxnMWYpjo
+    technologies:
+    - TanStack Start
+
+  - company: Fireboy and Watergirl Java
+    from: 2025
+    to: 2025
+    role: Creator & Designer
+    responsibilities:
+    - Designed game assets and mechanics.
+    - Developed a desktop 2D puzzle platformer in Java.
+    links:
+    - caption: Repository
+      url: https://github.com/bukunya/final-project-ppbo
+    technologies:
+    - Java
+
+  - company: Simple Finance Report App
+    from: 2024
+    to: 2024
+    role: Fullstack Architect & Developer
+    responsibilities:
+    - Built a lightweight financial tracking web application.
+    - Used localStorage for persistent browser state transitions.
+    links:
+    - caption: Repository
+      url: https://github.com/bukunya/lapKeu-webApp
+    technologies:
+    - PHP
+    - MySQL
+    - Apache2
+
+  - company: Aliansi Siber Gadjah Mada
+    from: 2024
+    to: 2025
+    role: Networking Member
+    responsibilities:
+    - Studied computer networking fundamentals and subnetting.
+    - Simulated network topology setups using Cisco Packet Tracer.
+    technologies:
+    - Networking
+
+- id: education
+  type: education
+  eyebrow: Education
+  enabled: true
+  items:
+  - school: Universitas Gadjah Mada
+    major: Bachelor of Applied Science in Computer Science
+    from: 2024
+    to: null
+
+# - id: generic
+#   type: generic
+#   eyebrow: Other Projects
+#   title: Side Ventures & Explorations
+#   description: |
+#     Lorem Ipsum Dolor Sit Amet
+#
+#     Assalamualaikum
+#   enabled: true
+#   items:
+#   - title: Generic Project Showcase
+#     description: Sample generic description with links and timeline
+#     link: https://afif.dev
+#     from: 2024
+#     to: null
+#   - note: Experimental generic note without date or link
+
+- id: technologies_n_tools
+  type: tech_stack
+  eyebrow: Technologies & Tools
+  enabled: true
+  featured:
+  - Go
+  - Cloudflare
+  - Caddy
+  - Debian
+  - Fedora
+  - Git
+  - Linux
+  - PostgreSQL
+  - RustFS
+  - Bruno
+  - Podman
+  items:
+  - Astro
+  - Debian
+  - Red Hat
+  - Fastify
+  - Go Fiber
+  - FastAPI
+  - Flask
+  - TensorFlow
+  - Joblib
+  - Apache Kafka
+  - Python
+  - Postman
+  - Prometheus
+  - Grafana
+  - Git
+  - GitHub Actions
+  - Gitea
+  - Pandas
+  - Scikit-learn
+  - Monad
+  - Solidity
+  - Neon
+  - React Native
+  - Expo
+  - OpenStreetMap
+  - Google Cloud

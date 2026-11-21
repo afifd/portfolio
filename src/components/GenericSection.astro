@@ -1,0 +1,210 @@
+---
+interface Props {
+    items: any;
+    eyebrow?: string;
+    title?: string;
+    description?: string | string[];
+}
+
+const { items, eyebrow, title, description } = Astro.props;
+
+function isUrl(str: unknown): boolean {
+    if (typeof str !== "string") return false;
+    return str.startsWith("http://") || str.startsWith("https://");
+}
+
+function formatDate(
+    from?: string | number | null,
+    to?: string | number | null,
+): string {
+    if (!from) return "";
+    if (!to) return `${from} - Present`;
+    if (String(from) === String(to)) return String(from);
+    return `${from} - ${to}`;
+}
+
+const descriptionParagraphs = Array.isArray(description)
+    ? description
+    : typeof description === "string"
+      ? description.split("\n\n").filter((p) => p.trim().length > 0)
+      : [];
+---
+
+<section class="mb-12 pb-8 border-b">
+    {eyebrow && (
+        <p class="text-xs uppercase tracking-widest mb-2 font-semibold">
+            {eyebrow}
+        </p>
+    )}
+
+    {title && (
+        <h2 class="text-xl md:text-2xl font-bold tracking-tight mb-3">
+            {title}
+        </h2>
+    )}
+
+    {descriptionParagraphs.length > 0 && (
+        <div class="space-y-2 mb-6">
+            {descriptionParagraphs.map((para) => (
+                <p class="text-sm md:text-base leading-relaxed max-w-2xl">
+                    {para}
+                </p>
+            ))}
+        </div>
+    )}
+
+    <div class="space-y-4">
+        {Array.isArray(items) ? (
+            items.map((item) => {
+                // Case 1: Plain string item
+                if (typeof item === "string") {
+                    return isUrl(item) ? (
+                        <div>
+                            <a
+                                href={item}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-sm underline hover:transition-colors break-all"
+                            >
+                                {item}
+                            </a>
+                        </div>
+                    ) : (
+                        <p class="text-sm/90 leading-relaxed">
+                            {item}
+                        </p>
+                    );
+                }
+
+                // Case 2: Object item with fields
+                if (typeof item === "object" && item !== null) {
+                    const itemTitle = item.title || item.name || item.heading;
+                    const itemDesc =
+                        item.description || item.desc || item.summary;
+                    const dateStr = formatDate(item.from, item.to);
+
+                    // Find external link if any
+                    const itemUrl =
+                        item.url ||
+                        item.link ||
+                        item.href ||
+                        (Object.values(item).find(
+                            (v) => typeof v === "string" && isUrl(v),
+                        ) as string | undefined);
+
+                    // Exclude already handled fields from metadata key-value list
+                    const excludedKeys = new Set([
+                        "title",
+                        "name",
+                        "heading",
+                        "description",
+                        "desc",
+                        "summary",
+                        "from",
+                        "to",
+                        "url",
+                        "link",
+                        "href",
+                    ]);
+                    const otherEntries = Object.entries(item).filter(
+                        ([k]) => !excludedKeys.has(k.toLowerCase()),
+                    );
+
+                    return (
+                        <article class="p-4 rounded-xl border hover:bg-neutral-50 dark:hover:bg-neutral-900/60 transition-colors">
+                            {(itemTitle || dateStr) && (
+                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1 mb-2">
+                                    {itemTitle ? (
+                                        <h3 class="text-base font-bold tracking-tight">
+                                            {itemTitle}
+                                        </h3>
+                                    ) : (
+                                        <div />
+                                    )}
+                                    {dateStr && (
+                                        <span class="text-xs font-semibold uppercase tracking-wider sm:text-right shrink-0">
+                                            {dateStr}
+                                        </span>
+                                    )}
+                                </div>
+                            )}
+
+                            {itemDesc && (
+                                <p class="text-sm/85 leading-relaxed mb-3">
+                                    {itemDesc}
+                                </p>
+                            )}
+
+                            {otherEntries.length > 0 && (
+                                <div class="space-y-1.5 text-sm/80">
+                                    {otherEntries.map(([key, val]) => (
+                                        <div class="flex flex-wrap items-baseline gap-2">
+                                            <span class="text-xs font-semibold uppercase tracking-wide">
+                                                {key}:
+                                            </span>
+                                            {isUrl(val) ? (
+                                                <a
+                                                    href={String(val)}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="text-sm border-b border-transparent transition-colors"
+                                                >
+                                                    {String(val)}
+                                                </a>
+                                            ) : typeof val === "object" ? (
+                                                <span>
+                                                    {JSON.stringify(val)}
+                                                </span>
+                                            ) : (
+                                                <span>{String(val)}</span>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {itemUrl && (
+                                <div class="pt-3">
+                                    <a
+                                        href={itemUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-colors"
+                                    >
+                                        <svg
+                                            class="size-3.5"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                            <polyline points="15 3 21 3 21 9" />
+                                            <line
+                                                x1="10"
+                                                y1="14"
+                                                x2="21"
+                                                y2="3"
+                                            />
+                                        </svg>
+                                        Visit Link
+                                    </a>
+                                </div>
+                            )}
+                        </article>
+                    );
+                }
+
+                return (
+                    <p class="text-sm">
+                        {String(item)}
+                    </p>
+                );
+            })
+        ) : (
+            <p class="text-sm">{String(items)}</p>
+        )}
+    </div>
+</section>

@@ -1,0 +1,432 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import yaml from "yaml";
+import Layout from "../layouts/Layout.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import TechIcon from "../components/TechIcon.astro";
+import GenericSection from "../components/GenericSection.astro";
+import SEO from "../components/SEO.astro";
+
+const yamlPath = path.resolve("src/data/experiences.yaml");
+const fileContents = fs.readFileSync(yamlPath, "utf8");
+const data = yaml.parse(fileContents);
+
+const { name, bio, assets = {}, seo = {}, settings = {}, sections = [] } = data;
+
+const disabledSet = new Set(Array.isArray(settings?.off) ? settings.off : []);
+
+const experienceSection = sections.find(
+    (s: any) => s.type === "experience" || s.id === "experience",
+);
+const experienceItems = experienceSection?.items || [];
+
+const techStackSection = sections.find(
+    (s: any) => s.type === "tech_stack" || s.id === "technologies_n_tools",
+);
+const manualTechItems: string[] = techStackSection?.items || [];
+const featuredTechRaw: string[] = techStackSection?.featured || [];
+
+const techMap = new Map<string, number>();
+
+for (const exp of experienceItems) {
+    if (exp.technologies && Array.isArray(exp.technologies)) {
+        for (const t of exp.technologies) {
+            const normalized =
+                t === "TanStack Start"
+                    ? "Tanstack Start"
+                    : t === "GCC"
+                      ? "Google Cloud"
+                      : t;
+            techMap.set(normalized, (techMap.get(normalized) || 0) + 1);
+        }
+    }
+}
+
+for (const t of manualTechItems) {
+    const normalized =
+        t === "TanStack Start"
+            ? "Tanstack Start"
+            : t === "GCC"
+              ? "Google Cloud"
+              : t;
+    if (!techMap.has(normalized)) {
+        techMap.set(normalized, 1);
+    }
+}
+
+for (const t of featuredTechRaw) {
+    const normalized =
+        t === "TanStack Start"
+            ? "Tanstack Start"
+            : t === "GCC"
+              ? "Google Cloud"
+              : t;
+    if (!techMap.has(normalized)) {
+        techMap.set(normalized, 1);
+    }
+}
+
+const normalizeTech = (t: string) =>
+    t === "TanStack Start"
+        ? "Tanstack Start"
+        : t === "GCC"
+          ? "Google Cloud"
+          : t;
+const featuredTech = featuredTechRaw.map(normalizeTech);
+const featuredSet = new Set(featuredTech);
+
+const otherTechnologies = Array.from(techMap.keys())
+    .filter((t) => !featuredSet.has(t))
+    .sort((a, b) => {
+        const countDiff = (techMap.get(b) || 0) - (techMap.get(a) || 0);
+        if (countDiff !== 0) return countDiff;
+        return a.localeCompare(b);
+    });
+
+const totalTechCount = featuredTech.length + otherTechnologies.length;
+
+function formatDate(
+    from?: string | number | null,
+    to?: string | number | null,
+): string {
+    if (!from) return "";
+    if (!to) return `${from} - Present`;
+    if (String(from) === String(to)) return String(from);
+    return `${from} - ${to}`;
+}
+
+const socialsSection = sections.find(
+    (s: any) => s.type === "socials" || s.id === "socials",
+);
+const parsedSocials = (socialsSection?.items || [])
+    .map((item: any) => {
+        if (typeof item === "object") {
+            const key = Object.keys(item)[0];
+            return { name: key, url: item[key] };
+        }
+        return null;
+    })
+    .filter(Boolean);
+
+const educationSection = sections.find(
+    (s: any) => s.type === "education" || s.id === "education",
+);
+const parsedEducation = educationSection?.items || [];
+
+const activeSections = sections.filter((section: any) => {
+    if (section.enabled === false) return false;
+    if (disabledSet.has(section.id) || disabledSet.has(section.type))
+        return false;
+    return true;
+});
+---
+
+<Layout>
+    <SEO
+        slot="seo"
+        name={name}
+        bio={bio}
+        siteUrl={seo.siteUrl}
+        title={seo.title}
+        description={seo.description}
+        ogImage={seo.ogImage}
+        twitterCard={seo.twitterCard}
+        socials={parsedSocials}
+        education={parsedEducation}
+        favicon={assets.favicon}
+        appleTouchIcon={assets.appleTouchIcon}
+    />
+
+    <main class="max-w-3xl mx-auto px-6 py-16 md:py-24">
+        <header class="mb-12 pb-8 border-b">
+            <div class="flex items-center justify-between mb-3">
+                <p class="text-xs uppercase tracking-widest font-semibold">
+                    Profile
+                </p>
+                <ThemeToggle />
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+                {name}
+            </h1>
+            <p class="text-lg md:text-xl max-w-2xl leading-relaxed">{bio}</p>
+        </header>
+
+        {activeSections.map((section: any) => {
+            if (section.type === "education" || section.id === "education") {
+                const items = section.items || [];
+                return (
+                    <section class="mb-12 pb-8 border-b">
+                        <p class="text-xs uppercase tracking-widest mb-3 font-semibold">
+                            {section.eyebrow || section.title || "Education"}
+                        </p>
+                        {section.title && section.eyebrow && (
+                            <h2 class="text-xl md:text-2xl font-bold tracking-tight mb-4">
+                                {section.title}
+                            </h2>
+                        )}
+                        <div class="space-y-4">
+                            {items.map((edu: any) => {
+                                const institution = edu.school || edu.uni;
+                                const period = formatDate(edu.from, edu.to);
+                                return (
+                                    <div>
+                                        <p class="text-lg font-medium">
+                                            {institution}
+                                        </p>
+                                        <p class="text-sm mt-0.5">
+                                            {edu.major}{" "}
+                                            {period && `(${period})`}
+                                        </p>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </section>
+                );
+            }
+
+            if (section.type === "socials" || section.id === "socials") {
+                const items = (section.items || [])
+                    .map((item: any) => {
+                        if (typeof item === "object") {
+                            const key = Object.keys(item)[0];
+                            return { name: key, url: item[key] };
+                        }
+                        return null;
+                    })
+                    .filter(Boolean);
+
+                return (
+                    <section class="mb-12 pb-8 border-b">
+                        <p class="text-xs uppercase tracking-widest mb-3 font-semibold">
+                            {section.eyebrow || section.title || "Socials"}
+                        </p>
+                        <nav
+                            aria-label="Social links"
+                            class="flex flex-wrap gap-6 text-sm"
+                        >
+                            {items.map((s: { name: string; url: string }) => (
+                                <a
+                                    href={s.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="border-b border-transparent transition-colors hover:underline"
+                                >
+                                    {s.name}
+                                </a>
+                            ))}
+                        </nav>
+                    </section>
+                );
+            }
+
+            if (section.type === "experience" || section.id === "experience") {
+                const items = section.items || [];
+                return (
+                    <section class="mb-12">
+                        <p class="text-xs uppercase tracking-widest mb-6 font-semibold">
+                            {section.eyebrow || section.title || "Experiences"}
+                        </p>
+                        {section.title && section.eyebrow && (
+                            <h2 class="text-xl md:text-2xl font-bold tracking-tight mb-6">
+                                {section.title}
+                            </h2>
+                        )}
+
+                        <div class="grid gap-6">
+                            {items.map((exp: any) => {
+                                const displayPeriod = formatDate(
+                                    exp.from,
+                                    exp.to,
+                                );
+
+                                return (
+                                    <article class="flex flex-col gap-4 overflow-hidden rounded-xl p-5 border border-transparent ring-1 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 hover:transition-all">
+                                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1">
+                                            <div>
+                                                <h2 class="text-lg font-bold tracking-tight">
+                                                    {exp.company}
+                                                </h2>
+                                                <p class="text-sm font-medium mt-0.5">
+                                                    {exp.role}
+                                                </p>
+                                            </div>
+                                            {displayPeriod && (
+                                                <span class="text-xs font-semibold uppercase tracking-wider sm:text-right shrink-0">
+                                                    {displayPeriod}
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        {exp.responsibilities &&
+                                            exp.responsibilities.length > 0 && (
+                                                <ul class="space-y-1.5 list-disc list-outside ml-4 text-sm/80 leading-relaxed">
+                                                    {exp.responsibilities.map(
+                                                        (resp: string) => (
+                                                            <li>{resp}</li>
+                                                        ),
+                                                    )}
+                                                </ul>
+                                            )}
+
+                                        {exp.links && exp.links.length > 0 && (
+                                            <div class="flex flex-wrap gap-2 pt-1">
+                                                {exp.links.map((link: any) => (
+                                                    <a
+                                                        href={link.url}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-colors"
+                                                    >
+                                                        {link.caption
+                                                            .toLowerCase()
+                                                            .includes(
+                                                                "repo",
+                                                            ) && (
+                                                            <svg
+                                                                class="size-3.5"
+                                                                viewBox="0 0 24 24"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                stroke-width="2"
+                                                                stroke-linecap="round"
+                                                                stroke-linejoin="round"
+                                                            >
+                                                                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                                                                <path d="M9 18c-4.51 2-5-2-7-2" />
+                                                            </svg>
+                                                        )}
+                                                        {link.caption
+                                                            .toLowerCase()
+                                                            .includes(
+                                                                "demo",
+                                                            ) && (
+                                                            <svg
+                                                                class="size-3.5"
+                                                                viewBox="0 0 24 24"
+                                                                fill="none"
+                                                                stroke="currentColor"
+                                                                stroke-width="2"
+                                                                stroke-linecap="round"
+                                                                stroke-linejoin="round"
+                                                            >
+                                                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                                                <polyline points="15 3 21 3 21 9" />
+                                                                <line
+                                                                    x1="10"
+                                                                    y1="14"
+                                                                    x2="21"
+                                                                    y2="3"
+                                                                />
+                                                            </svg>
+                                                        )}
+                                                        {link.caption}
+                                                    </a>
+                                                ))}
+                                            </div>
+                                        )}
+
+                                        {exp.technologies &&
+                                            exp.technologies.length > 0 && (
+                                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                                    {exp.technologies.map(
+                                                        (tech: string) => (
+                                                            <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-normal bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300">
+                                                                <TechIcon
+                                                                    name={tech}
+                                                                    class="size-3"
+                                                                />
+                                                                {tech}
+                                                            </span>
+                                                        ),
+                                                    )}
+                                                </div>
+                                            )}
+                                    </article>
+                                );
+                            })}
+                        </div>
+                    </section>
+                );
+            }
+
+            if (
+                section.type === "tech_stack" ||
+                section.id === "technologies_n_tools"
+            ) {
+                if (totalTechCount === 0) return null;
+                return (
+                    <section class="mb-12 border-t pt-12">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
+                            <p class="text-xs uppercase tracking-widest font-semibold">
+                                {section.eyebrow ||
+                                    section.title ||
+                                    "Technologies & Tools"}
+                            </p>
+                            <span class="text-xs">
+                                {totalTechCount} tools & technologies
+                            </span>
+                        </div>
+
+                        {featuredTech.length > 0 && (
+                            <div class="mb-6">
+                                <p class="text-xs font-semibold uppercase tracking-wider mb-3">
+                                    Core Stack / Daily Drivers
+                                </p>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                    {featuredTech.map((tech) => (
+                                        <div class="flex items-center gap-2.5 p-3 rounded-xl border bg-neutral-50/70 dark:bg-neutral-900/80 shadow-xs/40 transition-colors">
+                                            <TechIcon
+                                                name={tech}
+                                                class="size-4.5 shrink-0"
+                                            />
+                                            <span class="text-sm font-semibold truncate">
+                                                {tech}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {otherTechnologies.length > 0 && (
+                            <div>
+                                {featuredTech.length > 0 && (
+                                    <p class="text-xs font-semibold uppercase tracking-wider mb-3">
+                                        Other Tools & Ecosystem
+                                    </p>
+                                )}
+                                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+                                    {otherTechnologies.map((tech) => (
+                                        <div class="flex items-center gap-2 p-2 rounded-lg border hover:bg-neutral-50 dark:hover:bg-neutral-900/60 transition-colors">
+                                            <TechIcon
+                                                name={tech}
+                                                class="size-3.5 shrink-0"
+                                            />
+                                            <span class="text-xs font-medium truncate">
+                                                {tech}
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </section>
+                );
+            }
+
+            return (
+                <GenericSection
+                    items={section.items}
+                    eyebrow={
+                        section.eyebrow ||
+                        (!section.title ? section.id : undefined)
+                    }
+                    title={section.title}
+                    description={section.description}
+                />
+            );
+        })}
+    </main>
+</Layout>

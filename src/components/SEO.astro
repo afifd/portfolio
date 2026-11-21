@@ -1,0 +1,72 @@
+---
+interface Props {
+    name: string;
+    bio: string;
+    siteUrl?: string;
+    title?: string;
+    description?: string;
+    ogImage?: string;
+    twitterCard?: string;
+    socials?: Array<{ name: string; url: string }>;
+    education?: Array<{ school?: string; uni?: string; major?: string }>;
+    favicon?: string;
+    appleTouchIcon?: string;
+}
+
+const {
+    name,
+    bio,
+    siteUrl = "https://afif.dev",
+    title = `${name} - Portfolio`,
+    description = bio,
+    ogImage = "/og-image.png",
+    twitterCard = "summary_large_image",
+    socials = [],
+    education = [],
+    favicon = "/afif/tr-b.svg",
+    appleTouchIcon = "/apple-touch-icon.png",
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const absoluteOgImage = new URL(ogImage, siteUrl).toString();
+
+const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: name,
+    url: siteUrl,
+    description: description,
+    jobTitle: "Software Engineer & DevOps",
+    alumniOf: education.map((edu) => ({
+        "@type": "CollegeOrUniversity",
+        name: edu.school || edu.uni,
+    })),
+    sameAs: socials.map((s) => s.url),
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={name} />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href={canonicalUrl} />
+
+<link rel="icon" type="image/svg+xml" href={favicon} />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href={appleTouchIcon} />
+
+<meta property="og:type" content="profile" />
+<meta property="og:site_name" content={name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={absoluteOgImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<meta name="twitter:card" content={twitterCard} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absoluteOgImage} />
+
+<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />

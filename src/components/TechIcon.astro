@@ -1,0 +1,119 @@
+---
+interface Props {
+    name: string;
+    class?: string;
+}
+
+const { name, class: className = "size-3.5 inline-block shrink-0" } =
+    Astro.props;
+
+const iconSlugMap: Record<string, string> = {
+    linux: "linux",
+    debian: "debian",
+    fedora: "fedora",
+    "red hat": "redhat",
+    redhat: "redhat",
+
+    go: "go",
+    golang: "go",
+    python: "python",
+    java: "openjdk",
+    php: "php",
+    rust: "rust",
+    rustfs: "rust",
+    solidity: "solidity",
+
+    "google cloud": "googlecloud",
+    "google cloud console": "googlecloud",
+    gcc: "googlecloud",
+    cloudflare: "cloudflare",
+    docker: "docker",
+    podman: "podman",
+    caddy: "caddy",
+    caddy2: "caddy",
+    nginx: "nginx",
+    apache: "apache",
+    apache2: "apache",
+    vercel: "vercel",
+    networking: "cisco",
+    "apache kafka": "apachekafka",
+    kafka: "apachekafka",
+
+    astro: "astro",
+    fastify: "fastify",
+    "go fiber": "go",
+    fiber: "go",
+    fastapi: "fastapi",
+    flask: "flask",
+    hono: "hono",
+    express: "express",
+    expressjs: "express",
+    laravel: "laravel",
+    nextjs: "nextdotjs",
+    "next.js": "nextdotjs",
+    "tanstack start": "react",
+    tanstack: "react",
+    react: "react",
+    "react native": "react",
+    expo: "expo",
+    flutter: "flutter",
+
+    postgresql: "postgresql",
+    postgres: "postgresql",
+    postgis: "postgresql",
+    mysql: "mysql",
+    supabase: "supabase",
+    neon: "neon",
+    minio: "minio",
+    tensorflow: "tensorflow",
+    pandas: "pandas",
+    "scikit-learn": "scikitlearn",
+    scikitlearn: "scikitlearn",
+    joblib: "python",
+    openstreetmap: "openstreetmap",
+    osm: "openstreetmap",
+
+    monad: "monad",
+
+    prometheus: "prometheus",
+    grafana: "grafana",
+    git: "git",
+    "github actions": "githubactions",
+    gitea: "gitea",
+
+    postman: "postman",
+    bruno: "bruno",
+    wordpress: "wordpress",
+};
+
+const key = name.trim().toLowerCase();
+const slug = iconSlugMap[key];
+---
+
+{key === "monad" ? (
+    <svg class={className} viewBox="0 0 24 24" fill="none">
+        <rect width="24" height="24" rx="6" fill="#836EF9" />
+        <circle cx="12" cy="12" r="5" fill="#FFFFFF" />
+    </svg>
+) : slug ? (
+    <img
+        src={`https://cdn.simpleicons.org/${slug}`}
+        alt={`${name} icon`}
+        loading="lazy"
+        decoding="async"
+        width="16"
+        height="16"
+        class={`${className} object-contain dark:invert`}
+    />
+) : (
+    <svg
+        class={className}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+    >
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="m10 15 5-3-5-3v6Z"></path>
+    </svg>
+)}
