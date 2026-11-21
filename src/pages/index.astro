@@ -1,16 +1,13 @@
 ---
-import fs from "node:fs";
-import path from "node:path";
 import yaml from "yaml";
+import rawYaml from "../data/experiences.yaml?raw";
 import Layout from "../layouts/Layout.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import TechIcon from "../components/TechIcon.astro";
 import GenericSection from "../components/GenericSection.astro";
 import SEO from "../components/SEO.astro";
 
-const yamlPath = path.resolve("src/data/experiences.yaml");
-const fileContents = fs.readFileSync(yamlPath, "utf8");
-const data = yaml.parse(fileContents);
+const data = yaml.parse(rawYaml);
 
 const { name, bio, assets = {}, seo = {}, settings = {}, sections = [] } = data;
 
