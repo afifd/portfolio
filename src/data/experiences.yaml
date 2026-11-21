@@ -77,6 +77,7 @@ sections:
       url: https://borneolink.id
     technologies:
     - Go
+    - Go Fiber
     - PostGIS
     - PostgreSQL
     - Caddy
@@ -97,6 +98,10 @@ sections:
     - NextJS
     - Hono
     - MySQL
+    - HTML
+    - CSS
+    - JavaScript
+    - TypeScript
 
   - company: GDGoC UGM
     from: 2025
@@ -184,6 +189,8 @@ sections:
       url: https://github.com/bukunya/PAD1
     technologies:
     - NextJS
+    - Prisma
+    - Vercel
     - Supabase
     - Google Cloud
 
@@ -212,6 +219,8 @@ sections:
       url: https://github.com/bukunya/final-project-ppbo
     technologies:
     - Java
+    - JUnit
+    - Cucumber
 
   - company: Simple Finance Report App
     from: 2024
@@ -271,17 +280,35 @@ sections:
   enabled: true
   featured:
   - Go
+  - sqlc
+  - PostgreSQL
   - Cloudflare
   - Caddy
   - Debian
   - Fedora
   - Git
   - Linux
-  - PostgreSQL
   - RustFS
   - Bruno
   - Podman
   items:
+  - Python
+  - Prisma
+  - Drizzle
+  - Goose
+  - Bun
+  - Gin
+  - Tailwind CSS
+  - shadcn/ui
+  - Swagger
+  - OpenAPI
+  - HTML
+  - CSS
+  - JavaScript
+  - TypeScript
+  - JUnit
+  - Cucumber
+  - Gherkin
   - Astro
   - Debian
   - Red Hat
@@ -292,11 +319,9 @@ sections:
   - TensorFlow
   - Joblib
   - Apache Kafka
-  - Python
   - Postman
   - Prometheus
   - Grafana
-  - Git
   - GitHub Actions
   - Gitea
   - Pandas

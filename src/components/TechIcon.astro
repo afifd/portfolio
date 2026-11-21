@@ -1,119 +1,135 @@
 ---
+import * as si from 'simple-icons';
+
 interface Props {
-    name: string;
-    class?: string;
+  name: string;
+  class?: string;
 }
 
-const { name, class: className = "size-3.5 inline-block shrink-0" } =
-    Astro.props;
+const { name, class: className = "size-3.5 inline-block shrink-0" } = Astro.props;
 
-const iconSlugMap: Record<string, string> = {
-    linux: "linux",
-    debian: "debian",
-    fedora: "fedora",
-    "red hat": "redhat",
-    redhat: "redhat",
+const iconMap: Record<string, any> = {
 
-    go: "go",
-    golang: "go",
-    python: "python",
-    java: "openjdk",
-    php: "php",
-    rust: "rust",
-    rustfs: "rust",
-    solidity: "solidity",
+  linux: si.siLinux,
+  debian: si.siDebian,
+  fedora: si.siFedora,
+  'red hat': si.siRedhat,
+  redhat: si.siRedhat,
 
-    "google cloud": "googlecloud",
-    "google cloud console": "googlecloud",
-    gcc: "googlecloud",
-    cloudflare: "cloudflare",
-    docker: "docker",
-    podman: "podman",
-    caddy: "caddy",
-    caddy2: "caddy",
-    nginx: "nginx",
-    apache: "apache",
-    apache2: "apache",
-    vercel: "vercel",
-    networking: "cisco",
-    "apache kafka": "apachekafka",
-    kafka: "apachekafka",
+  go: si.siGo,
+  golang: si.siGo,
+  sqlc: si.siGo,     
+  goose: si.siGo,    
+  python: si.siPython,
+  java: si.siOpenjdk,
+  php: si.siPhp,
+  rust: si.siRust,
+  rustfs: si.siRust,
+  solidity: si.siSolidity,
+  javascript: si.siJavascript,
+  js: si.siJavascript,
+  typescript: si.siTypescript,
+  ts: si.siTypescript,
+  html: si.siHtml5,
+  html5: si.siHtml5,
+  css: si.siCss,
+  css3: si.siCss,
 
-    astro: "astro",
-    fastify: "fastify",
-    "go fiber": "go",
-    fiber: "go",
-    fastapi: "fastapi",
-    flask: "flask",
-    hono: "hono",
-    express: "express",
-    expressjs: "express",
-    laravel: "laravel",
-    nextjs: "nextdotjs",
-    "next.js": "nextdotjs",
-    "tanstack start": "react",
-    tanstack: "react",
-    react: "react",
-    "react native": "react",
-    expo: "expo",
-    flutter: "flutter",
+  bun: si.siBun,
+  astro: si.siAstro,
+  fastify: si.siFastify,
+  'go fiber': si.siGo,
+  fiber: si.siGo,
+  gin: si.siGin,
+  fastapi: si.siFastapi,
+  flask: si.siFlask,
+  hono: si.siHono,
+  express: si.siExpress,
+  expressjs: si.siExpress,
+  laravel: si.siLaravel,
+  nextjs: si.siNextdotjs,
+  'next.js': si.siNextdotjs,
+  'tanstack start': si.siReact,
+  'tanstack': si.siReact,
+  react: si.siReact,
+  'react native': si.siReact,
+  expo: si.siExpo,
+  flutter: si.siFlutter,
+  'tailwind css': si.siTailwindcss,
+  tailwindcss: si.siTailwindcss,
+  tailwind: si.siTailwindcss,
+  'shadcn/ui': si.siShadcnui,
+  shadcn: si.siShadcnui,
 
-    postgresql: "postgresql",
-    postgres: "postgresql",
-    postgis: "postgresql",
-    mysql: "mysql",
-    supabase: "supabase",
-    neon: "neon",
-    minio: "minio",
-    tensorflow: "tensorflow",
-    pandas: "pandas",
-    "scikit-learn": "scikitlearn",
-    scikitlearn: "scikitlearn",
-    joblib: "python",
-    openstreetmap: "openstreetmap",
-    osm: "openstreetmap",
+  postgresql: si.siPostgresql,
+  postgres: si.siPostgresql,
+  postgis: si.siPostgresql,
+  prisma: si.siPrisma,
+  drizzle: si.siDrizzle,
+  mysql: si.siMysql,
+  supabase: si.siSupabase,
+  neon: si.siNeon,
+  minio: si.siMinio,
+  tensorflow: si.siTensorflow,
+  pandas: si.siPandas,
+  'scikit-learn': si.siScikitlearn,
+  scikitlearn: si.siScikitlearn,
+  joblib: si.siPython,
+  openstreetmap: si.siOpenstreetmap,
+  osm: si.siOpenstreetmap,
 
-    monad: "monad",
+  'google cloud': si.siGooglecloud,
+  'google cloud console': si.siGooglecloud,
+  gcc: si.siGooglecloud,
+  cloudflare: si.siCloudflare,
+  docker: si.siDocker,
+  podman: si.siPodman,
+  caddy: si.siCaddy,
+  caddy2: si.siCaddy,
+  nginx: si.siNginx,
+  apache: si.siApache,
+  apache2: si.siApache,
+  vercel: si.siVercel,
+  networking: si.siCisco,
+  'apache kafka': si.siApachekafka,
+  kafka: si.siApachekafka,
 
-    prometheus: "prometheus",
-    grafana: "grafana",
-    git: "git",
-    "github actions": "githubactions",
-    gitea: "gitea",
+  prometheus: si.siPrometheus,
+  grafana: si.siGrafana,
+  git: si.siGit,
+  'github actions': si.siGithubactions,
+  gitea: si.siGitea,
 
-    postman: "postman",
-    bruno: "bruno",
-    wordpress: "wordpress",
+  junit: si.siJunit5,
+  cucumber: si.siCucumber,
+  gherkin: si.siCucumber,
+  swagger: si.siSwagger,
+  openapi: si.siOpenapiinitiative,
+
+  postman: si.siPostman,
+  bruno: si.siBruno,
+  wordpress: si.siWordpress,
 };
 
 const key = name.trim().toLowerCase();
-const slug = iconSlugMap[key];
+const icon = iconMap[key];
 ---
 
-{key === "monad" ? (
-    <svg class={className} viewBox="0 0 24 24" fill="none">
-        <rect width="24" height="24" rx="6" fill="#836EF9" />
-        <circle cx="12" cy="12" r="5" fill="#FFFFFF" />
-    </svg>
-) : slug ? (
-    <img
-        src={`https://cdn.simpleicons.org/${slug}`}
-        alt={`${name} icon`}
-        loading="lazy"
-        decoding="async"
-        width="16"
-        height="16"
-        class={`${className} object-contain dark:invert`}
-    />
+{key === 'monad' ? (
+  <svg class={`${className} fill-current`} viewBox="0 0 24 24" role="img" aria-label="Monad icon">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z" />
+  </svg>
+) : icon ? (
+  <svg
+    class={`${className} fill-current`}
+    viewBox="0 0 24 24"
+    role="img"
+    aria-label={`${name} icon`}
+    set:html={icon.svg.replace(/^<svg[^>]*>|<\/svg>$/g, '')}
+  />
 ) : (
-    <svg
-        class={className}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-    >
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="m10 15 5-3-5-3v6Z"></path>
-    </svg>
+  <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="m10 15 5-3-5-3v6Z"></path>
+  </svg>
 )}
