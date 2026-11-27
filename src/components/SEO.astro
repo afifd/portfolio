@@ -11,6 +11,7 @@ interface Props {
     education?: Array<{ school?: string; uni?: string; major?: string }>;
     favicon?: string;
     appleTouchIcon?: string;
+    noindex?: boolean;
 }
 
 const {
@@ -25,6 +26,7 @@ const {
     education = [],
     favicon = "/afif/tr-b.svg",
     appleTouchIcon = "/apple-touch-icon.png",
+    noindex = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
@@ -48,18 +50,18 @@ const personSchema = {
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content={name} />
-<meta name="robots" content="index, follow" />
-<link rel="canonical" href={canonicalUrl} />
+<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+{!noindex && <link rel="canonical" href={canonicalUrl} />}
 
 <link rel="icon" type="image/svg+xml" href={favicon} />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href={appleTouchIcon} />
 
-<meta property="og:type" content="profile" />
+<meta property="og:type" content={noindex ? "website" : "profile"} />
 <meta property="og:site_name" content={name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonicalUrl} />
+{!noindex && <meta property="og:url" content={canonicalUrl} />}
 <meta property="og:image" content={absoluteOgImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -69,4 +71,9 @@ const personSchema = {
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={absoluteOgImage} />
 
-<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+{!noindex && (
+    <script
+        type="application/ld+json"
+        set:html={JSON.stringify(personSchema)}
+    />
+)}

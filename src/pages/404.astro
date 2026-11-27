@@ -1,0 +1,310 @@
+---
+import yaml from "yaml";
+import rawYaml from "../data/experiences.yaml?raw";
+import Layout from "../layouts/Layout.astro";
+import SEO from "../components/SEO.astro";
+import TechIcon from "../components/TechIcon.astro";
+
+const data = yaml.parse(rawYaml);
+const { name, bio, assets = {}, seo = {}, sections = [] } = data;
+
+const experienceSection = sections.find(
+    (s: any) => s.type === "experience" || s.id === "experience",
+);
+const experienceItems = experienceSection?.items || [];
+
+const techStackSection = sections.find(
+    (s: any) => s.type === "tech_stack" || s.id === "technologies_n_tools",
+);
+const manualTechItems: string[] = techStackSection?.items || [];
+const featuredTechRaw: string[] = techStackSection?.featured || [];
+
+const normalizeTech = (t: string) =>
+    t === "TanStack Start"
+        ? "Tanstack Start"
+        : t === "GCC"
+          ? "Google Cloud"
+          : t;
+
+const iconGroupMap: Record<string, string> = {
+    go: "go",
+    golang: "go",
+    sqlc: "go",
+    goose: "go",
+    "go fiber": "go",
+    fiber: "go",
+    postgresql: "postgresql",
+    postgres: "postgresql",
+    postgis: "postgresql",
+    python: "python",
+    joblib: "python",
+    "tanstack start": "react",
+    tanstack: "react",
+    react: "react",
+    "react native": "react",
+    cucumber: "cucumber",
+    gherkin: "cucumber",
+    rust: "rust",
+    rustfs: "rust",
+    nextjs: "nextjs",
+    "next.js": "nextjs",
+    express: "express",
+    expressjs: "express",
+    "tailwind css": "tailwind",
+    tailwindcss: "tailwind",
+    tailwind: "tailwind",
+    "shadcn/ui": "shadcn",
+    shadcn: "shadcn",
+    "scikit-learn": "scikitlearn",
+    scikitlearn: "scikitlearn",
+    openstreetmap: "osm",
+    osm: "osm",
+    "google cloud": "gcp",
+    "google cloud console": "gcp",
+    gcc: "gcp",
+    caddy: "caddy",
+    caddy2: "caddy",
+    apache: "apache",
+    apache2: "apache",
+    "apache kafka": "kafka",
+    kafka: "kafka",
+    "red hat": "redhat",
+    redhat: "redhat",
+    javascript: "js",
+    js: "js",
+    typescript: "ts",
+    ts: "ts",
+    html: "html",
+    html5: "html",
+    css: "css",
+    css3: "css",
+};
+
+const getIconGroup = (tech: string) => {
+    const key = tech.trim().toLowerCase();
+    return iconGroupMap[key] || key;
+};
+
+const seenGroups = new Set<string>();
+const featuredOrdered: string[] = [];
+
+const initialTech = "Go";
+seenGroups.add(getIconGroup(initialTech));
+featuredOrdered.push(initialTech);
+
+for (const raw of featuredTechRaw) {
+    const tech = normalizeTech(raw);
+    const group = getIconGroup(tech);
+    if (!seenGroups.has(group)) {
+        seenGroups.add(group);
+        featuredOrdered.push(tech);
+    }
+}
+
+const otherPool: string[] = [];
+const allCandidates = [
+    ...manualTechItems.map(normalizeTech),
+    ...experienceItems.flatMap((exp: any) =>
+        Array.isArray(exp.technologies)
+            ? exp.technologies.map(normalizeTech)
+            : [],
+    ),
+];
+
+for (const tech of allCandidates) {
+    const group = getIconGroup(tech);
+    if (!seenGroups.has(group)) {
+        seenGroups.add(group);
+        otherPool.push(tech);
+    }
+}
+
+const allTechs = [...featuredOrdered, ...otherPool];
+const featuredCount = featuredOrdered.length;
+---
+
+<Layout>
+    <SEO
+        slot="seo"
+        name={name}
+        bio={bio}
+        siteUrl={seo.siteUrl}
+        title={`404 - Page Not Found | ${data.title || "afif.dev"}`}
+        description="Page not found."
+        ogImage={seo.ogImage}
+        twitterCard={seo.twitterCard}
+        favicon={assets.favicon}
+        appleTouchIcon={assets.appleTouchIcon}
+        noindex={true}
+    />
+
+    <main class="min-h-screen flex flex-col items-center justify-center px-6 py-16 text-center">
+        <div class="flex items-center justify-center gap-3 sm:gap-5 mb-14 select-none">
+            <span
+                aria-hidden="true"
+                class="text-7xl sm:text-8xl md:text-9xl font-bold tracking-tight tabular-nums leading-none"
+            >
+                4
+            </span>
+
+            <div class="relative flex items-center justify-center">
+                <button
+                    id="tech-zero"
+                    type="button"
+                    data-featured-count={featuredCount}
+                    aria-label="404 zero technology icon, click to cycle"
+                    title="Click to switch technology"
+                    class="relative inline-flex items-center justify-center size-18 sm:size-22 md:size-28 rounded-full border-4 sm:border-[5px] md:border-[6px] bg-neutral-50/70 dark:bg-neutral-900/70 cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
+                >
+                    {allTechs.map((tech, idx) => (
+                        <span
+                            data-tech-item
+                            data-tech-name={tech}
+                            class:list={[
+                                "absolute inset-0 flex items-center justify-center transition-all duration-150",
+                                idx === 0
+                                    ? "opacity-100 scale-100"
+                                    : "opacity-0 scale-90 pointer-events-none",
+                            ]}
+                        >
+                            <TechIcon
+                                name={tech}
+                                class="size-8 sm:size-10 md:size-12"
+                            />
+                        </span>
+                    ))}
+                </button>
+
+                <span
+                    id="tech-label"
+                    aria-live="off"
+                    class="absolute top-full left-1/2 -translate-x-1/2 mt-3 whitespace-nowrap text-xs font-semibold uppercase tracking-widest opacity-70"
+                >
+                    {allTechs[0]}
+                </span>
+            </div>
+
+            <span
+                aria-hidden="true"
+                class="text-7xl sm:text-8xl md:text-9xl font-bold tracking-tight tabular-nums leading-none"
+            >
+                4
+            </span>
+        </div>
+
+        <h1 class="sr-only">404 - Page not found</h1>
+
+        <p class="text-base sm:text-lg leading-relaxed max-w-md">
+            404 - Page not found, maybe visit{" "}
+            <a
+                href="/"
+                class="font-semibold underline underline-offset-4 hover:opacity-70 transition-opacity"
+            >
+                this
+            </a>{" "}
+            instead?
+        </p>
+    </main>
+
+    <script is:inline>
+        (function () {
+            const btn = document.getElementById("tech-zero");
+            const label = document.getElementById("tech-label");
+            if (!btn || !label) return;
+
+            const items = Array.from(btn.querySelectorAll("[data-tech-item]"));
+            if (items.length <= 1) return;
+
+            const featuredCount = Math.min(
+                Number(btn.dataset.featuredCount || 1),
+                items.length,
+            );
+
+            const featuredIndices = [];
+            for (let i = 0; i < featuredCount; i++) featuredIndices.push(i);
+
+            const restIndices = [];
+            for (let i = featuredCount; i < items.length; i++) {
+                restIndices.push(i);
+            }
+            for (let i = restIndices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = restIndices[i];
+                restIndices[i] = restIndices[j];
+                restIndices[j] = tmp;
+            }
+
+            const order = featuredIndices.concat(restIndices);
+            let cursor = 0;
+            let timerId = null;
+            let isPaused = false;
+
+            const prefersReducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+            ).matches;
+
+            function showAt(nextCursor) {
+                const prevEl = items[order[cursor]];
+                cursor = nextCursor % order.length;
+                const nextEl = items[order[cursor]];
+
+                prevEl.classList.remove("opacity-100", "scale-100");
+                prevEl.classList.add(
+                    "opacity-0",
+                    "scale-90",
+                    "pointer-events-none",
+                );
+
+                nextEl.classList.remove(
+                    "opacity-0",
+                    "scale-90",
+                    "pointer-events-none",
+                );
+                nextEl.classList.add("opacity-100", "scale-100");
+
+                label.textContent = nextEl.dataset.techName || "";
+            }
+
+            function startCycle() {
+                if (prefersReducedMotion || timerId !== null || document.hidden)
+                    return;
+                timerId = window.setInterval(function () {
+                    if (!isPaused) showAt(cursor + 1);
+                }, 1250);
+            }
+
+            function stopCycle() {
+                if (timerId !== null) {
+                    window.clearInterval(timerId);
+                    timerId = null;
+                }
+            }
+
+            btn.addEventListener("mouseenter", function () {
+                isPaused = true;
+            });
+
+            btn.addEventListener("mouseleave", function () {
+                isPaused = false;
+            });
+
+            btn.addEventListener("click", function () {
+                showAt(cursor + 1);
+                if (!prefersReducedMotion) {
+                    stopCycle();
+                    startCycle();
+                }
+            });
+
+            document.addEventListener("visibilitychange", function () {
+                if (document.hidden) {
+                    stopCycle();
+                } else {
+                    startCycle();
+                }
+            });
+
+            startCycle();
+        })();
+    </script>
+</Layout>

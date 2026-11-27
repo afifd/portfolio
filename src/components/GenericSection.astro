@@ -56,7 +56,6 @@ const descriptionParagraphs = Array.isArray(description)
     <div class="space-y-4">
         {Array.isArray(items) ? (
             items.map((item) => {
-                // Case 1: Plain string item
                 if (typeof item === "string") {
                     return isUrl(item) ? (
                         <div>
@@ -70,20 +69,16 @@ const descriptionParagraphs = Array.isArray(description)
                             </a>
                         </div>
                     ) : (
-                        <p class="text-sm/90 leading-relaxed">
-                            {item}
-                        </p>
+                        <p class="text-sm leading-relaxed">{item}</p>
                     );
                 }
 
-                // Case 2: Object item with fields
                 if (typeof item === "object" && item !== null) {
                     const itemTitle = item.title || item.name || item.heading;
                     const itemDesc =
                         item.description || item.desc || item.summary;
                     const dateStr = formatDate(item.from, item.to);
 
-                    // Find external link if any
                     const itemUrl =
                         item.url ||
                         item.link ||
@@ -92,7 +87,6 @@ const descriptionParagraphs = Array.isArray(description)
                             (v) => typeof v === "string" && isUrl(v),
                         ) as string | undefined);
 
-                    // Exclude already handled fields from metadata key-value list
                     const excludedKeys = new Set([
                         "title",
                         "name",
@@ -130,13 +124,13 @@ const descriptionParagraphs = Array.isArray(description)
                             )}
 
                             {itemDesc && (
-                                <p class="text-sm/85 leading-relaxed mb-3">
+                                <p class="text-sm leading-relaxed mb-3">
                                     {itemDesc}
                                 </p>
                             )}
 
                             {otherEntries.length > 0 && (
-                                <div class="space-y-1.5 text-sm/80">
+                                <div class="space-y-1.5 text-sm">
                                     {otherEntries.map(([key, val]) => (
                                         <div class="flex flex-wrap items-baseline gap-2">
                                             <span class="text-xs font-semibold uppercase tracking-wide">
@@ -197,11 +191,7 @@ const descriptionParagraphs = Array.isArray(description)
                     );
                 }
 
-                return (
-                    <p class="text-sm">
-                        {String(item)}
-                    </p>
-                );
+                return <p class="text-sm">{String(item)}</p>;
             })
         ) : (
             <p class="text-sm">{String(items)}</p>
