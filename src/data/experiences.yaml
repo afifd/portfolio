@@ -34,20 +34,68 @@ sections:
   enabled: true
   items:
 
+  - company: PT Digital Mediatek Solusindo
+    from: June 2026
+    to: December 2026
+    role: Front End & Back End Engineer - Intern
+    responsibilities:
+    - Develop an enterprise digital governance, content management, and human resource information system.
+    - Integrating Meta enterprise OAuth and API for social media management and analytics.
+    - Integrating Google API for data storage, analytics, and authentication.
+    - Develop and maintain the company's internal web applications.
+    technologies:
+    - Go
+    - Fastify
+    - ExpressJS
+    - Python
+    - PostgreSQL
+    - NextJS
+    - GitHub Actions
+    - Podman
+    - Mailpit
+    - Docker
+    - cPanel
+    - Drizzle
+    - Kafka
+    - RabbitMQ
+    - MariaDB
+
+  - company: PT Aina Wisata Iman
+    from: August 2026
+    to: December 2026
+    role: Backend Developer - Project
+    responsibilities:
+    - Develop an internal backend system for a Hajj and Umrah travel agency, including booking management, payment processing, data management, analytics, and reporting.
+    - Set up VPS, CI/CD pipelines, and Linux SysAdmin for production deployment.
+    - Teaching Git and Frontend development to the internal team.
+    - Won 3rd place in TEDI EXPO 2026 for the project.
+    links:
+    - caption: Live Demo
+      url: https://simhajib.afif.dev
+    technologies:
+    - Go
+    - PostgreSQL
+    - RustFS
+    - Debian
+    - Podman
+    - Caddy
+    - Cloudflare
+
   - company: Berbagi Bites Jogja
     from: 2025
     to: null
     role: Head of the Information Technology Division
     responsibilities:
-    - Develop an open-source food waste management app that has reached over 15,000
-      beneficiaries and counting.
+    - Develop a food waste management app with 15,000 beneficiaries and counting.
     - Migrated a monolithic Laravel application to Go microservices.
-    - Managing VPS, CI/CD, and Linux SysAdmin
+    - Managing and migrated VPS, CI/CD, and Linux SysAdmin from an old server to a new server.
     links:
     - caption: Live Demo
       url: https://berbagibitesjogja.com
     - caption: Repository
       url: https://github.com/berbagibitesjogja/core-System
+    - caption: Repository
+      url: https://github.com/berbagibitesjogja/system-laravel
     technologies:
     - Go
     - PostgreSQL
@@ -61,7 +109,21 @@ sections:
     - Wordpress
     - Nginx
     - Cloudflare
+    - Mailpit
+    - Ubuntu
+    - Debian
 
+  - company: PT Hexa Digiworks
+    from: 2026
+    to: null
+    role: Frontend Developer & System Analyst - Project
+    responsibilities:
+    - Develop a mobile frontend for a social media app.
+    - Develop a mobile frontend for a POS system for an event.
+    - Discuss and analyze system requirements with the internal team.
+    technologies:
+    - React Native
+    - Expo
 
   - company: Borneolink
     from: 2025
@@ -85,6 +147,43 @@ sections:
     - Podman
     - Cloudflare
 
+  - company: Jama'ah Shalahuddin
+    from: July 2026
+    to: null
+    role: Backend Developer & DevOps - Project
+    responsibilities:
+    - Designed an Entity Relationship Diagram (ERD).
+    - Developed Authentication and Authorization systems with role-based access control.
+    - Handled production deployment and Linux SysAdmin for the project.
+    links:
+    - caption: Live Demo - Staging
+      url: https://jsas.afif.dev
+    technologies:
+    - Go
+    - PostgreSQL
+    - RustFS
+    - Debian
+    - Cloudflare
+    - Caddy
+    - Podman
+
+  - company: Monad - Competition
+    from: 2026
+    to: 2026
+    role: Front End and Backend Developer
+    responsibilities:
+    - Won honorary mention.
+    - Developed a frontend and backend system for a project called "CleanSweep" in a competition.
+    - Set up web3 contracts and backend logics.
+    links:
+    - caption: Live Demo
+      url: https://cleansweep-nine.vercel.app
+    - caption: Repository
+      url: https://github.com/afifd/CleanSweep
+    technologies:
+    - NextJS
+    - Solidity
+
   - company: Assets UGM
     from: 2026
     to: 2026
@@ -103,7 +202,7 @@ sections:
     - JavaScript
     - TypeScript
 
-  - company: GDGoC UGM
+  - company: Google Developer Group on Campus UGM
     from: 2025
     to: 2026
     role: Frontend Hacker
